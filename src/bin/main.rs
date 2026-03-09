@@ -9,7 +9,6 @@ use esp_hal::dma_tx_buffer;
 use esp_hal::gpio::{Input, InputConfig, Level, Output, OutputConfig};
 use esp_hal::lcd_cam::LcdCam;
 use esp_hal::lcd_cam::lcd::i8080;
-use esp_hal::time::Rate;
 use esp_println::println;
 esp_bootloader_esp_idf::esp_app_desc!();
 
@@ -29,24 +28,10 @@ fn main() -> ! {
     let _btn1 = Input::new(peripherals.GPIO0, InputConfig::default());
     let _btn2 = Input::new(peripherals.GPIO14, InputConfig::default());
 
-    // power on if power source is battery
     let _power_on = Output::new(peripherals.GPIO15, Level::High, OutputConfig::default());
     let _lcd_backlight = Output::new(peripherals.GPIO38, Level::High, OutputConfig::default());
-    // let _lcd_cs = Output::new(peripherals.GPIO6, Level::Low, OutputConfig::default());
-    // let lcd_dc = Output::new(peripherals.GPIO7, Level::High, OutputConfig::default());
-    // let lcd_wr = Output::new(peripherals.GPIO8, Level::High, OutputConfig::default());
     let mut _lcd_rst = Output::new(peripherals.GPIO5, Level::High, OutputConfig::default());
     let _lcd_rd = Input::new(peripherals.GPIO9, InputConfig::default());
-
-    // let lcd_d0 = Output::new(peripherals.GPIO39, Level::Low, OutputConfig::default());
-    // let lcd_d1 = Output::new(peripherals.GPIO40, Level::Low, OutputConfig::default());
-    // let lcd_d2 = Output::new(peripherals.GPIO41, Level::Low, OutputConfig::default());
-    // let lcd_d3 = Output::new(peripherals.GPIO42, Level::Low, OutputConfig::default());
-    // let lcd_d4 = Output::new(peripherals.GPIO45, Level::Low, OutputConfig::default());
-    // let lcd_d5 = Output::new(peripherals.GPIO46, Level::Low, OutputConfig::default());
-    // let lcd_d6 = Output::new(peripherals.GPIO47, Level::Low, OutputConfig::default());
-    // let lcd_d7 = Output::new(peripherals.GPIO48, Level::Low, OutputConfig::default());
-
     let mut delay = Delay::new();
 
     println!("LCD Resetting...");
