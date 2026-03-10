@@ -31,7 +31,7 @@ fn main() -> ! {
     let _power_on = Output::new(peripherals.GPIO15, Level::High, OutputConfig::default());
     let _lcd_backlight = Output::new(peripherals.GPIO38, Level::High, OutputConfig::default());
     let mut _lcd_rst = Output::new(peripherals.GPIO5, Level::High, OutputConfig::default());
-    let _lcd_rd = Input::new(peripherals.GPIO9, InputConfig::default());
+    let _lcd_rd = Output::new(peripherals.GPIO9, Level::High, OutputConfig::default());
     let mut delay = Delay::new();
 
     println!("LCD Resetting...");
@@ -228,7 +228,6 @@ fn main() -> ! {
         }
 
         delay.delay_ms(500);
-        println!("tick RD: {:?}", _lcd_rd.level());
         if _btn1.is_low() {
             println!("btn1 high")
         }
